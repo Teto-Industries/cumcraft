@@ -5,7 +5,7 @@
   "scripts": { "build": "bun run build.ts" },
   "dependencies": {
     "@solidjs/web": "2.0.3",
-    "solid-js": "2.0.3",
+    "solid-js": "2.0.4",
     "marked": "18.2.1",
     "sanitize-html": "2.18.2"
   },
