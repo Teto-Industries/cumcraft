@@ -6,7 +6,7 @@
 }:
 
 let
-  inherit (config.services.cumcraft) bluemap;
+  inherit (config.services.cumcraft) bluemap serverName extraMods;
   mods = lib.filterAttrs (
     name: mod: lib.elem "server" mod.sides && (name != "bluemap-5.29-fabric.jar" || bluemap.enable)
   ) (builtins.fromJSON (builtins.readFile ../mods.json));
@@ -22,6 +22,16 @@ in
 {
   options.services.cumcraft = {
     enable = lib.mkEnableOption "Cumcraft Minecraft server";
+    serverName = lib.mkOption {
+      type = lib.types.str;
+      default = "cum";
+      description = "The Minecraft server instance name.";
+    };
+    extraMods = lib.mkOption {
+      type = lib.types.attrsOf lib.types.package;
+      default = { };
+      description = "Additional server mod packages keyed by their jar filenames.";
+    };
     bluemap = {
       enable = lib.mkEnableOption "BlueMap, accepting its download and use of Mojang Minecraft client assets";
       livePlayers = lib.mkEnableOption "publication of live player locations on the BlueMap web map";
@@ -42,7 +52,7 @@ in
       enable = true;
       eula = true;
       openFirewall = false;
-      servers.cum = {
+      servers.${serverName} = {
         enable = true;
         autoStart = true;
         package = pkgs.fabricServers.${fabricPackage}.override {
@@ -65,13 +75,16 @@ in
           sync-chunk-writes = false;
         };
         symlinks.".cumcraft-mods" = pkgs.linkFarm "cumcraft-mods" (
-          lib.mapAttrsToList (name: mod: {
-            inherit name;
-            path = pkgs.fetchurl {
-              inherit name;
-              inherit (mod) url hash;
-            };
-          }) mods
+          lib.mapAttrsToList (name: path: { inherit name path; }) (
+            (lib.mapAttrs (
+              name: mod:
+              pkgs.fetchurl {
+                inherit name;
+                inherit (mod) url hash;
+              }
+            ) mods)
+            // extraMods
+          )
         );
         extraStartPre = ''
           while IFS= read -r -d "" source; do
@@ -103,7 +116,7 @@ in
       };
     };
 
-    systemd.services.minecraft-server-cum.path = [
+    systemd.services."minecraft-server-${serverName}".path = [
       pkgs.git
       pkgs.git-lfs
     ];
