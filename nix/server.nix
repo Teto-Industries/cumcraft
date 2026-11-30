@@ -17,7 +17,7 @@ let
   bluemapEmbed = pkgs.runCommand "cumcraft-embed.js" { nativeBuildInputs = [ pkgs.bun ]; } ''
     bun build --target=browser --format=iife --outfile="$out" ${./bluemap/cumcraft-embed.ts}
   '';
-  inherit (config.services.cumcraft.easyAuth) passwordFile;
+  inherit (config.services.cumcraft.easyAuth) passwordFile globalPasswordOnly;
 in
 {
   options.services.cumcraft = {
@@ -36,6 +36,7 @@ in
       enable = lib.mkEnableOption "BlueMap, accepting its download and use of Mojang Minecraft client assets";
       livePlayers = lib.mkEnableOption "publication of live player locations on the BlueMap web map";
     };
+    easyAuth.globalPasswordOnly = lib.mkEnableOption "shared-password login, without personal registration or premium auto-login";
     easyAuth.passwordFile = lib.mkOption {
       type = lib.types.nullOr lib.types.str;
       default = null;
@@ -48,6 +49,13 @@ in
   };
 
   config = lib.mkIf config.services.cumcraft.enable {
+    assertions = [
+      {
+        assertion = !globalPasswordOnly || passwordFile != null;
+        message = "Cumcraft shared-password login requires services.cumcraft.easyAuth.passwordFile.";
+      }
+    ];
+
     services.minecraft-servers = {
       enable = true;
       eula = true;
@@ -105,7 +113,10 @@ in
           ${pythonWithTomlkit}/bin/python3 ${./configure-distant-horizons.py} ${./distant-horizons.toml}
 
           ${pkgs.python3}/bin/python3 ${./configure-easyauth.py} ${
-            lib.optionalString (passwordFile != null) (lib.escapeShellArg passwordFile)
+            lib.escapeShellArgs (
+              lib.optional globalPasswordOnly "--global-password-only"
+              ++ lib.optional (passwordFile != null) passwordFile
+            )
           }
 
           if [ ! -e server-icon.png ] && [ ! -L server-icon.png ]; then

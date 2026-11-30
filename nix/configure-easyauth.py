@@ -1,3 +1,4 @@
+import argparse
 import json
 import re
 import sys
@@ -29,8 +30,8 @@ def update_settings(path, settings):
             pending.unlink(missing_ok=True)
 
 
-def configure_easyauth(directory, password_file):
-    policy = {"premium-auto-login": True, "session-timeout": 86400}
+def configure_easyauth(directory, password_file, global_password_only):
+    policy = {"premium-auto-login": not global_password_only, "session-timeout": 86400}
     directory.mkdir(parents=True, exist_ok=True)
     update_settings(directory / "extended.conf", {"forced-offline-uuid": True})
     if password_file is not None:
@@ -38,9 +39,18 @@ def configure_easyauth(directory, password_file):
         if not password or "\n" in password:
             sys.exit("EasyAuth password file must contain a single nonempty line")
         update_settings(directory / "technical.conf", {"global-password": password})
-        policy.update({"enable-global-password": True, "single-use-global-password": True})
+        policy.update({
+            "enable-global-password": True,
+            "single-use-global-password": not global_password_only,
+        })
     update_settings(directory / "main.conf", policy)
 
 
 if __name__ == "__main__":
-    configure_easyauth(Path("config/EasyAuth"), Path(sys.argv[1]) if len(sys.argv) > 1 else None)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--global-password-only", action="store_true")
+    parser.add_argument("password_file", nargs="?", type=Path)
+    args = parser.parse_args()
+    if args.global_password_only and args.password_file is None:
+        parser.error("--global-password-only requires a password file")
+    configure_easyauth(Path("config/EasyAuth"), args.password_file, args.global_password_only)

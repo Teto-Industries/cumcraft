@@ -121,16 +121,23 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--version", required=True)
     parser.add_argument("--output-dir", required=True, type=Path)
+    parser.add_argument("--create-experiment", action="store_true")
     args = parser.parse_args()
 
     mods = json.loads((ROOT / "mods.json").read_text())
     pack = json.loads((ROOT / "client/pack.json").read_text()) | json.loads((ROOT / "server.json").read_text())
+    prefix = "cumcraft"
+    if args.create_experiment:
+        experiment = json.loads((ROOT / "client/create-experiment.json").read_text())
+        pack["server"] = experiment["server"]
+        mods.update(experiment["mods"])
+        prefix = "cumcraft-create-experiment"
     server = pack["server"]
     server["address"] = f"{server['host']}:{server['port']}"
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for profile in pack["profiles"]:
         # Prism Launcher uses the filename as the default name for local imports.
-        output = args.output_dir / f"cumcraft-{profile['id']}-{args.version}.mrpack"
+        output = args.output_dir / f"{prefix}-{profile['id']}-{args.version}.mrpack"
         build_profile(output, args.version, pack, profile, mods)
 
 
