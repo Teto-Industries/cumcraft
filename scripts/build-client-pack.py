@@ -85,7 +85,8 @@ def write_defaults(archive, pack, profile):
 
     renderer = profile.get("shaders")
     if renderer == "iris":
-        shader = pack["shaderPack"]["name"]
+        # Euphoria Patcher creates this shaderpack from the downloaded base before Iris loads it.
+        shader = pack["defaultShaderPack"]
         write_entry(archive, "overrides/config/iris.properties", f"enableShaders=true\nshaderPack={shader}\n".encode())
         # Iris can bind an invalid texture on world load; Mesa needs GL error checking.
         # https://github.com/IrisShaders/Iris/issues/3367
