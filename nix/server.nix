@@ -6,7 +6,7 @@
 }:
 
 let
-  inherit (config.services.cumcraft) bluemap serverName extraMods;
+  inherit (config.services.cumcraft) bluemap;
   mods = lib.filterAttrs (
     name: mod: lib.elem "server" mod.sides && (name != "bluemap-5.29-fabric.jar" || bluemap.enable)
   ) (builtins.fromJSON (builtins.readFile ../mods.json));
@@ -17,26 +17,15 @@ let
   bluemapEmbed = pkgs.runCommand "cumcraft-embed.js" { nativeBuildInputs = [ pkgs.bun ]; } ''
     bun build --target=browser --format=iife --outfile="$out" ${./bluemap/cumcraft-embed.ts}
   '';
-  inherit (config.services.cumcraft.easyAuth) passwordFile globalPasswordOnly;
+  inherit (config.services.cumcraft.easyAuth) passwordFile;
 in
 {
   options.services.cumcraft = {
     enable = lib.mkEnableOption "Cumcraft Minecraft server";
-    serverName = lib.mkOption {
-      type = lib.types.str;
-      default = "cum";
-      description = "The Minecraft server instance name.";
-    };
-    extraMods = lib.mkOption {
-      type = lib.types.attrsOf lib.types.package;
-      default = { };
-      description = "Additional server mod packages keyed by their jar filenames.";
-    };
     bluemap = {
       enable = lib.mkEnableOption "BlueMap, accepting its download and use of Mojang Minecraft client assets";
       livePlayers = lib.mkEnableOption "publication of live player locations on the BlueMap web map";
     };
-    easyAuth.globalPasswordOnly = lib.mkEnableOption "shared-password login, without personal registration or premium auto-login";
     easyAuth.passwordFile = lib.mkOption {
       type = lib.types.nullOr lib.types.str;
       default = null;
@@ -49,18 +38,11 @@ in
   };
 
   config = lib.mkIf config.services.cumcraft.enable {
-    assertions = [
-      {
-        assertion = !globalPasswordOnly || passwordFile != null;
-        message = "Cumcraft shared-password login requires services.cumcraft.easyAuth.passwordFile.";
-      }
-    ];
-
     services.minecraft-servers = {
       enable = true;
       eula = true;
       openFirewall = false;
-      servers.${serverName} = {
+      servers.cum = {
         enable = true;
         autoStart = true;
         package = pkgs.fabricServers.${fabricPackage}.override {
@@ -83,16 +65,13 @@ in
           sync-chunk-writes = false;
         };
         symlinks.".cumcraft-mods" = pkgs.linkFarm "cumcraft-mods" (
-          lib.mapAttrsToList (name: path: { inherit name path; }) (
-            (lib.mapAttrs (
-              name: mod:
-              pkgs.fetchurl {
-                inherit name;
-                inherit (mod) url hash;
-              }
-            ) mods)
-            // extraMods
-          )
+          lib.mapAttrsToList (name: mod: {
+            inherit name;
+            path = pkgs.fetchurl {
+              inherit name;
+              inherit (mod) url hash;
+            };
+          }) mods
         );
         extraStartPre = ''
           while IFS= read -r -d "" source; do
@@ -113,10 +92,7 @@ in
           ${pythonWithTomlkit}/bin/python3 ${./configure-distant-horizons.py} ${./distant-horizons.toml}
 
           ${pkgs.python3}/bin/python3 ${./configure-easyauth.py} ${
-            lib.escapeShellArgs (
-              lib.optional globalPasswordOnly "--global-password-only"
-              ++ lib.optional (passwordFile != null) passwordFile
-            )
+            lib.optionalString (passwordFile != null) (lib.escapeShellArg passwordFile)
           }
 
           if [ ! -e server-icon.png ] && [ ! -L server-icon.png ]; then
@@ -127,7 +103,7 @@ in
       };
     };
 
-    systemd.services."minecraft-server-${serverName}".path = [
+    systemd.services.minecraft-server-cum.path = [
       pkgs.git
       pkgs.git-lfs
     ];
