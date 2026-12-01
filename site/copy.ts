@@ -32,7 +32,6 @@ const en = {
   importPackHint: "Pick the .mrpack file in your launcher and you’re set.",
   noPack: "No downloads yet.",
   checkReleases: "Check releases for updates",
-  experimental: "Experimental",
   download: "Download",
   modGameplay: "Gameplay & controls",
   modGraphics: "Graphics & sound",
@@ -89,7 +88,6 @@ export const copy = {
     importPackHint: "Выбери файл .mrpack в лаунчере — и готово.",
     noPack: "Сборок для скачивания пока нет.",
     checkReleases: "Следить за релизами",
-    experimental: "Эксперимент",
     download: "Скачать",
     modGameplay: "Игровой процесс и управление",
     modGraphics: "Графика и звук",
@@ -121,18 +119,12 @@ export const russianProfiles = new Map(
       description: "Профиль, оптимизированный для слабых ПК или Steam Deck.",
     },
     "dh-opengl": {
-      name: "Рекомендуемая",
-      description: "Основной вариант с шейдерами для ПК средней мощности.",
-    },
-    "dh-vulkan": {
-      name: "Vulkan",
-      description:
-        "Попробуй, если твоя видеокарта поддерживает Vulkan: FPS может быть выше.",
+      name: "Distant Horizons",
+      description: "Дальняя прорисовка с Distant Horizons и шейдерами Iris.",
     },
     "voxy-opengl": {
-      name: "Voxy",
-      description:
-        "Как рекомендуемая сборка, но с Voxy вместо Distant Horizons. Voxy менее требователен к ресурсам и может подойти лучше.",
+      name: "Voxy (рекомендуемая)",
+      description: "Рекомендуемая сборка с дальней прорисовкой Voxy и шейдерами Iris.",
     },
   } satisfies Record<string, ProfileCopy>),
 );

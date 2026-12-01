@@ -60,8 +60,7 @@
       "server"
     ],
     "profiles": [
-      "dh-opengl",
-      "dh-vulkan"
+      "dh-opengl"
     ]
   },
   "FallingTree-26.3-25.jar": {
@@ -174,6 +173,17 @@
       "client"
     ]
   },
+  "RoughlyEnoughItems-26.3.824.jar": {
+    "hash": "sha256-GOAyZySfYbfMFBi+OCSuXaShLZ5xP8mJSBtqh++v7hI=",
+    "url": "https://cdn.modrinth.com/data/nfn13YXA/versions/rKsAE6bX/RoughlyEnoughItems-26.3.824.jar",
+    "size": 2421605,
+    "sha1": "b7bfe27288f68027fab7277f4cf84b9d243f8978",
+    "sha512": "7724d8e8dc50248641686c878b6b60736572c49e0cd8c71640c1c57fe85aed9941cad8ff7806b923903253da3540ff3df9bf619d701f50b904990fa7cdd59ee9",
+    "sides": [
+      "client",
+      "server"
+    ]
+  },
   "Searchables-fabric-26.3-1.0.3.jar": {
     "hash": "sha256-Y3RxFriQOm6od8ifxZMMjjZqKr6rw3bcjADhtksFxrA=",
     "url": "https://cdn.modrinth.com/data/fuuu3xnx/versions/wV79bLRS/Searchables-fabric-26.3-1.0.3.jar",
@@ -192,6 +202,17 @@
     "sha512": "d3b2b895e0c039a1948338ac3300365e850aac56177f208c913c5edff952f6b2b111ec278eb9e14e51c8ea7ae2e68b4a41a6686e95e0930d67d1a420a4bd36d8",
     "sides": [
       "client"
+    ]
+  },
+  "architectury-fabric-22.1.7.jar": {
+    "hash": "sha256-Brnpz1OVeJoAxHMy27jVAukShvd5dPZQoCZ0QNxAHVI=",
+    "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/BqvOgTp1/architectury-fabric-22.1.7.jar",
+    "size": 652866,
+    "sha1": "7dbb13532bb41ec0d8ed3ff541a440260f1bbd1a",
+    "sha512": "fb3f351c63ce6dea91b71b596a63a540e72c964522d537af1ca0f12ca09e57d06d418f9d89463cc5042ad0f6ec4ca9db07dae9f1225928ebdb1669d7bb902bdb",
+    "sides": [
+      "client",
+      "server"
     ]
   },
   "balm-fabric-26.3-26.3.0.3.jar": {
@@ -215,7 +236,6 @@
     ],
     "profiles": [
       "dh-opengl",
-      "dh-vulkan",
       "voxy-opengl"
     ]
   },
@@ -290,7 +310,8 @@
     "sha1": "9a5cce069380a2047250831dcb19f4ef1b15872d",
     "sha512": "8924e19d41845096724fa10f3717bc51964a0edbbbcad0ff1e6c6187a398b08f356e49579a657c2dc44a7f92e3850771f3ca70bf8c1f654de60425163b91dbb1",
     "sides": [
-      "client"
+      "client",
+      "server"
     ]
   },
   "continuity-3.0.1+26.3.jar": {
@@ -321,6 +342,26 @@
     "sha512": "0bdf7b98afe37f4bb1fe6fe89889d55e26f82eba9a60dfe26241b7cba0d3ec14c3793d79a7847b6968a149d0bc3b935b17c68fb195e80285b873c3707da208cb",
     "sides": [
       "client"
+    ]
+  },
+  "create-fly-26.3-6.0.9-2.jar": {
+    "hash": "sha256-AWt6M6Y0sZZEYNMMgfV6q5tL6ueGc/Fyn2U87jZz4J4=",
+    "url": "https://cdn.modrinth.com/data/dKvj0eNn/versions/Y5Ryytu0/create-fly-26.3-6.0.9-2.jar",
+    "size": 21541589,
+    "sha1": "e16ce9c274626fd20c90031564daf09156ecf699",
+    "sha512": "82a3068f732f886290f907c9323d09b7b7e3e1a1e2a8aca4646d052121b79d01e9bdf758e0a291568df39a34118014e5f8d180f847dcbec499fc8e6f9f8a69e3",
+    "sides": [
+      "client"
+    ]
+  },
+  "create-fly-26.3-6.0.9-2-server.jar": {
+    "hash": "sha256-S1TSkrdj368Jwt5+3R0HKXbtI1ybkImFd/tpNI13Q3Q=",
+    "url": "https://cdn.modrinth.com/data/dKvj0eNn/versions/Y5Ryytu0/create-fly-26.3-6.0.9-2-server.jar",
+    "size": 6815917,
+    "sha1": "1740dbb507dd1d2a7fa0c4aa2522b85cdf39c0b7",
+    "sha512": "5488abc60daec0602fd6b0eae5420fe702dd1ab7574248c828575896eb024b3d495c5b841dbbd15ae25ef26f92ce38b23cdc65dd5d89dded4184a2e2e7bdc5c4",
+    "sides": [
+      "server"
     ]
   },
   "cursors_extended-fabric-4.2.0+26.3.jar": {
@@ -584,7 +625,6 @@
     ],
     "profiles": [
       "dh-opengl",
-      "dh-vulkan",
       "voxy-opengl"
     ]
   },
@@ -743,7 +783,6 @@
     ],
     "profiles": [
       "dh-opengl",
-      "dh-vulkan",
       "voxy-opengl"
     ]
   },
@@ -771,7 +810,6 @@
     ],
     "profiles": [
       "dh-opengl",
-      "dh-vulkan",
       "voxy-opengl"
     ]
   },
@@ -806,19 +844,6 @@
     "sha512": "e70b81e68785ca4bbf66e6a212c9aedce2990496260e96429980625e3c7325126738b960da61b1606faf11e65f1b18479f254ccaadcff50954c5a0f87577fab6",
     "sides": [
       "client"
-    ]
-  },
-  "vitrail-0.13.0-beta+mc26.3.jar": {
-    "hash": "sha256-YR+rOKw5+dGxUMk8Mdqhp3pgXYKKShHZmDXby8tOPIg=",
-    "url": "https://cdn.modrinth.com/data/oSIKhgz3/versions/Q3nKuPKJ/vitrail-0.13.0-beta%2Bmc26.3.jar",
-    "size": 1878930,
-    "sha1": "4535f7b2d81efd1683961468d47236595b066043",
-    "sha512": "b4915c8251614a3457c7c226f62b7c39c44219a7e5cc6e9a099f55f7a5d171b58e8df7ca9367d72dfc307732a771e3af3c7672879536edacbe1a595105018298",
-    "sides": [
-      "client"
-    ],
-    "profiles": [
-      "dh-vulkan"
     ]
   },
   "vmp-fabric-mc26.3-0.2.0+beta.7.238-all.jar": {

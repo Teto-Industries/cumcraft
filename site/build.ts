@@ -17,7 +17,7 @@ Bun.plugin({
 });
 
 const { pages } = await import("./page");
-const { renderCreateProposal } = await import("./create-page");
+const { renderCreatePage } = await import("./create-page");
 const client = await Bun.file("../client/pack.json").json();
 const metadata = await Bun.file("../server.json").json();
 const { host, port } = metadata.server;
@@ -47,7 +47,7 @@ await Promise.all([
       await Bun.write(`${directory}/index.html`, html);
     }
     await mkdir(`${root}/create`, { recursive: true });
-    await Bun.write(`${root}/create/index.html`, renderCreateProposal(locale));
+    await Bun.write(`${root}/create/index.html`, renderCreatePage(locale));
   }),
   copyFile("style.css", "dist/style.css"),
   cp("fonts", "dist/fonts", { recursive: true }),

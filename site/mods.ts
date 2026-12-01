@@ -50,7 +50,7 @@ export const mods = {
     ["distanthorizons", "Distant Horizons", {
       en: "Renders terrain well beyond the normal view distance.",
       ru: "Увеличивает дальность прорисовки.",
-    }, ["dh-opengl", "dh-vulkan"]],
+    }, ["dh-opengl"]],
     ["voxy", "Voxy", {
       en: "An alternative to Distant Horizons for longer view distances.",
       ru: "Альтернатива Distant Horizons для увеличения дальности прорисовки.",
@@ -59,10 +59,6 @@ export const mods = {
       en: "Shader support on OpenGL.",
       ru: "Шейдеры на OpenGL.",
     }, ["dh-opengl", "voxy-opengl"]],
-    ["vitrail-shaders", "Vitrail Shaders", {
-      en: "Shader support on Vulkan.",
-      ru: "Шейдеры на Vulkan.",
-    }, ["dh-vulkan"]],
     ["lambdynamiclights", "LambDynamicLights", {
       en: "Torches light up the area even when held.",
       ru: "Факелы светят даже в руке.",

@@ -32,6 +32,10 @@ type Release = {
 };
 
 const safeUrl = (url: string) => (/^https:\/\//i.test(url) ? url : "");
+const archiveAsset = (asset: Asset) =>
+  asset.name.endsWith(".mrpack") &&
+  !/^cumcraft-dh-vulkan(?:-|\.mrpack$)/i.test(asset.name) &&
+  safeUrl(asset.browser_download_url);
 const assetFor = (release: Release, profile: Profile) => {
   const basename = `cumcraft-${profile.id}`;
   const findAsset = (name: string) =>
@@ -264,13 +268,8 @@ function Edition(props: {
   return (
     <article class="edition" data-drag="">
       <h2>{profile.name}</h2>
-      <div class="meta">
-        {props.profile.renderer}
-        {props.profile.id === "dh-vulkan" && ` · ${t.experimental}`}
-      </div>
-      <p lang={props.profile.id === "voxy-opengl" ? "en" : undefined}>
-        {profile.description}
-      </p>
+      <div class="meta">{props.profile.renderer}</div>
+      <p>{profile.description}</p>
       {props.asset && (
         <a
           class="download"
@@ -427,9 +426,6 @@ function Editions(props: {
   home: string;
 }) {
   const t = copy[props.locale];
-  const profiles = props.profiles.toSorted(
-    (a, b) => Number(b.id === "dh-opengl") - Number(a.id === "dh-opengl"),
-  );
 
   return (
     <>
@@ -448,7 +444,7 @@ function Editions(props: {
         </p>
       )}
       <div>
-        {profiles.map((profile) => (
+        {props.profiles.map((profile) => (
           <Edition
             profile={profile}
             locale={props.locale}
@@ -497,19 +493,11 @@ function Releases(props: { releases: Release[]; locale: Locale }) {
                 ) : (
                   <p>{t.noNotes}</p>
                 )}
-                {release.assets.filter(
-                  (asset) =>
-                    asset.name.endsWith(".mrpack") &&
-                    safeUrl(asset.browser_download_url),
-                ).length > 0 && (
+                {release.assets.filter(archiveAsset).length > 0 && (
                   <div class="asset-list">
                     <h3>{t.downloads}</h3>
                     {release.assets
-                      .filter(
-                        (asset) =>
-                          asset.name.endsWith(".mrpack") &&
-                          safeUrl(asset.browser_download_url),
-                      )
+                      .filter(archiveAsset)
                       .map((asset) => (
                         <a href={asset.browser_download_url} data-drag="">
                           {asset.name} <span>↗</span>

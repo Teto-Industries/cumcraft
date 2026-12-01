@@ -15,6 +15,28 @@
   },
   "profiles": [
     {
+      "id": "voxy-opengl",
+      "name": "Voxy (Recommended)",
+      "renderer": "OpenGL · Iris",
+      "description": "Our recommended edition with Voxy for distant terrain and Iris shaders.",
+      "shaders": "iris",
+      "options": {
+        "preferredGraphicsBackend": "opengl",
+        "renderDistance": 12
+      }
+    },
+    {
+      "id": "dh-opengl",
+      "name": "Distant Horizons",
+      "renderer": "OpenGL · Iris",
+      "description": "Explore distant terrain with Distant Horizons and Iris shaders.",
+      "shaders": "iris",
+      "options": {
+        "preferredGraphicsBackend": "opengl",
+        "renderDistance": 12
+      }
+    },
+    {
       "id": "low",
       "name": "Performance",
       "renderer": "OpenGL",
@@ -31,39 +53,6 @@
         "biomeBlendRadius": 1,
         "maxFps": 60
       }
-    },
-    {
-      "id": "dh-opengl",
-      "name": "Recommended",
-      "renderer": "OpenGL · Iris",
-      "description": "The default option with shaders for a decent PC.",
-      "shaders": "iris",
-      "options": {
-        "preferredGraphicsBackend": "opengl",
-        "renderDistance": 12
-      }
-    },
-    {
-      "id": "dh-vulkan",
-      "name": "Vulkan",
-      "renderer": "Vulkan · Vitrail",
-      "description": "Try this if your GPU supports Vulkan; you might get more FPS.",
-      "shaders": "vitrail",
-      "options": {
-        "preferredGraphicsBackend": "vulkan",
-        "renderDistance": 12
-      }
-    },
-    {
-      "id": "voxy-opengl",
-      "name": "Voxy",
-      "renderer": "OpenGL · Iris",
-      "description": "Like the recommended edition, but with Voxy instead of Distant Horizons. Voxy is a bit lighter, which some players may prefer.",
-      "shaders": "iris",
-      "options": {
-        "preferredGraphicsBackend": "opengl",
-        "renderDistance": 12
-      }
     }
   ],
   "shaderPack": {
@@ -75,24 +64,13 @@
   },
   "additionalShaderPacks": [
     {
-      "name": "ComplementaryUnbound_r5.10.zip",
-      "url": "https://cdn.modrinth.com/data/R6NEzAwj/versions/QJiYQisE/ComplementaryUnbound_r5.10.zip",
-      "size": 567391,
-      "sha1": "7a9a6b667b89d6b442837c5c367cd6cc8356b400",
-      "sha512": "bccfca6b07ea4c75b3d7c8bfb875de54ecb3ce4416c960194974d887b65c2aebc9ebd2f6911356bdcb2b0f8740ce70adbf2fdf2e39698616c194104400f70e62",
-      "renderers": [
-        "vitrail"
-      ]
-    },
-    {
       "name": "BSL_v10.1.8.zip",
       "url": "https://cdn.modrinth.com/data/Q1vvjJYV/versions/Y68yiql9/BSL_v10.1.8.zip",
       "size": 1134153,
       "sha1": "e89818c8827d0131c102fb480c3c3446624db0df",
       "sha512": "94a3c25d6820868db624e11347873e6b572e7cd571967d9ac6f4690ca5d37ca302a7645d85eec800e0654541e3825fba14d37b5a25d3996aaf038178552be26f",
       "renderers": [
-        "iris",
-        "vitrail"
+        "iris"
       ]
     },
     {
@@ -103,16 +81,6 @@
       "sha512": "339ed9d68133e73588f5b7e3f08359532b9419e785481e43311623ebb512e617dfeebe1b42986befcffc5beccb6b1f3a21301c981fe64ed30cecf35e31a40ddd",
       "renderers": [
         "iris"
-      ]
-    },
-    {
-      "name": "MakeUp-UltraFast-9.6a.zip",
-      "url": "https://cdn.modrinth.com/data/izsIPI7a/versions/vXV151ey/MakeUp-UltraFast-9.6a.zip",
-      "size": 406852,
-      "sha1": "15a581d5aa92cad742c079dd768aae59e0cd379a",
-      "sha512": "4497cf121736a01c9b4b7c3214d96274edaa44d8bfdd65a26b702ecdf2ae1841db6c1f055b66b3b884c38ea6cea3255dbf006f7e66e2976e1423cf1e0a8e23bb",
-      "renderers": [
-        "vitrail"
       ]
     },
     {
