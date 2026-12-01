@@ -1,5 +1,28 @@
 [
   {
+    "tag_name": "v0.7.0",
+    "name": "Cumcraft v0.7.0 — Create",
+    "body": "# Cumcraft v0.7.0 — Create\n\n- **Create Fly:** Build passenger and cargo trains, automate harvesting, move items on belts, and power machines with waterwheels or windmills. [See what you can build](https://mine.cum.army/create/).\n- **Roughly Enough Items (REI):** Look up recipes and see what each item is used for. Some brewing and Farmer’s Delight recipes may not appear in REI.\n- **Same world, new deposits:** Find zinc and Create’s decorative stone deposits in new terrain or underground near X 4,350, Z 4,350. No chunks were reset; the surface, caves, and builds stay put.\n\nImport an updated client pack before joining. Minecraft stays on 26.3. **Voxy is now recommended.** Distant Horizons and Performance are still available; the Vulkan edition has been retired.\n",
+    "published_at": "2026-12-01T19:15:23Z",
+    "draft": false,
+    "prerelease": false,
+    "html_url": "https://github.com/Teto-Industries/cumcraft/releases/tag/v0.7.0",
+    "assets": [
+      {
+        "name": "cumcraft-dh-opengl-v0.7.0.mrpack",
+        "browser_download_url": "https://github.com/Teto-Industries/cumcraft/releases/download/v0.7.0/cumcraft-dh-opengl-v0.7.0.mrpack"
+      },
+      {
+        "name": "cumcraft-low-v0.7.0.mrpack",
+        "browser_download_url": "https://github.com/Teto-Industries/cumcraft/releases/download/v0.7.0/cumcraft-low-v0.7.0.mrpack"
+      },
+      {
+        "name": "cumcraft-voxy-opengl-v0.7.0.mrpack",
+        "browser_download_url": "https://github.com/Teto-Industries/cumcraft/releases/download/v0.7.0/cumcraft-voxy-opengl-v0.7.0.mrpack"
+      }
+    ]
+  },
+  {
     "tag_name": "v0.6.0",
     "name": "Cumcraft v0.6.0",
     "body": "Chopping the bottom log now takes time proportional to the number of logs in the tree. Large trees can be felled, and a worn axe cuts as many logs as it can before breaking.",
