@@ -2,7 +2,7 @@
   {
     "tag_name": "v0.7.0",
     "name": "Cumcraft v0.7.0 — Create",
-    "body": "# Cumcraft v0.7.0 — Create\n\n- **Create Fly:** Build passenger and cargo trains, automate harvesting, move items on belts, and power machines with waterwheels or windmills. [See what you can build](https://mine.cum.army/create/).\n- **Roughly Enough Items (REI):** Look up recipes and see what each item is used for. Some brewing and Farmer’s Delight recipes may not appear in REI.\n- **Same world, new deposits:** Find zinc and Create’s decorative stone deposits in new terrain or underground near X 4,350, Z 4,350. No chunks were reset; the surface, caves, and builds stay put.\n\nImport an updated client pack before joining. Minecraft stays on 26.3. **Voxy is now recommended.** Distant Horizons and Performance are still available; the Vulkan edition has been retired.\n",
+    "body": "# Cumcraft v0.7.0 — Create\n\n- **Create Fly:** Build passenger and cargo trains, automate harvesting, move items on belts, and power machines with waterwheels or windmills. [See what you can build](https://mine.cum.army/create/).\n- **Roughly Enough Items (REI):** Look up recipes and see what each item is used for. Some brewing and Farmer’s Delight recipes may not appear in REI.\n- **New deposits:** Explore newly generated chunks to find zinc and Create’s decorative stone deposits.\n\nImport an updated client pack before joining. Minecraft stays on 26.3. **Voxy is now recommended.** Distant Horizons and Performance are still available; the Vulkan edition has been retired.\n",
     "published_at": "2026-12-01T19:15:23Z",
     "draft": false,
     "prerelease": false,
