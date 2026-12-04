@@ -7,9 +7,22 @@
 
 let
   inherit (config.services.cumcraft) bluemap;
+  allMods = builtins.fromJSON (builtins.readFile ../mods.json);
   mods = lib.filterAttrs (
     name: mod: lib.elem "server" mod.sides && (name != "bluemap-5.29-fabric.jar" || bluemap.enable)
-  ) (builtins.fromJSON (builtins.readFile ../mods.json));
+  ) allMods;
+  fetchMod =
+    name: mod:
+    pkgs.fetchurl {
+      inherit name;
+      inherit (mod) url hash;
+    };
+  # BlueMap scans mods/, not Fabric's .cumcraft-mods. Create Fly ships its assets in the client jar.
+  bluemapPacks = lib.filterAttrs (
+    name: mod:
+    lib.hasPrefix "FarmersDelight-" name && lib.elem "server" mod.sides
+    || lib.hasPrefix "create-fly-" name && lib.elem "client" mod.sides
+  ) allMods;
   metadata = builtins.fromJSON (builtins.readFile ../server.json);
   fabricPackage = "fabric-${lib.replaceStrings [ "." ] [ "_" ] metadata.minecraft}";
   managedConfigs = "${../config}";
@@ -64,14 +77,18 @@ in
           allow-flight = true;
           sync-chunk-writes = false;
         };
-        symlinks.".cumcraft-mods" = pkgs.linkFarm "cumcraft-mods" (
-          lib.mapAttrsToList (name: mod: {
-            inherit name;
-            path = pkgs.fetchurl {
+        symlinks = {
+          ".cumcraft-mods" = pkgs.linkFarm "cumcraft-mods" (
+            lib.mapAttrsToList (name: mod: {
               inherit name;
-              inherit (mod) url hash;
-            };
-          }) mods
+              path = fetchMod name mod;
+            }) mods
+          );
+        }
+        // lib.optionalAttrs bluemap.enable (
+          lib.mapAttrs' (
+            name: mod: lib.nameValuePair "config/bluemap/packs/${name}" (fetchMod name mod)
+          ) bluemapPacks
         );
         extraStartPre = ''
           while IFS= read -r -d "" source; do
