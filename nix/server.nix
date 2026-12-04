@@ -30,6 +30,9 @@ let
   bluemapEmbed = pkgs.runCommand "cumcraft-embed.js" { nativeBuildInputs = [ pkgs.bun ]; } ''
     bun build --target=browser --format=iife --outfile="$out" ${./bluemap/cumcraft-embed.ts}
   '';
+  bluemapCreateOverrides = pkgs.runCommand "bluemap-create-overrides" { } ''
+    ${pkgs.python3}/bin/python3 ${./bluemap/build-create-overrides.py} "$out"
+  '';
   inherit (config.services.cumcraft.easyAuth) passwordFile;
 in
 {
@@ -89,6 +92,10 @@ in
           lib.mapAttrs' (
             name: mod: lib.nameValuePair "config/bluemap/packs/${name}" (fetchMod name mod)
           ) bluemapPacks
+          // {
+            # BlueMap gives alphabetically later packs priority over the mod jars.
+            "config/bluemap/packs/zz-cumcraft-create" = bluemapCreateOverrides;
+          }
         );
         extraStartPre = ''
           while IFS= read -r -d "" source; do
