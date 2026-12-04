@@ -8,8 +8,9 @@
 let
   inherit (config.services.cumcraft) bluemap;
   allMods = builtins.fromJSON (builtins.readFile ../mods.json);
+  bluemapJarName = "bluemap-5.29-fabric.jar";
   mods = lib.filterAttrs (
-    name: mod: lib.elem "server" mod.sides && (name != "bluemap-5.29-fabric.jar" || bluemap.enable)
+    name: mod: lib.elem "server" mod.sides && (name != bluemapJarName || bluemap.enable)
   ) allMods;
   fetchMod =
     name: mod:
@@ -30,9 +31,23 @@ let
   bluemapEmbed = pkgs.runCommand "cumcraft-embed.js" { nativeBuildInputs = [ pkgs.bun ]; } ''
     bun build --target=browser --format=iife --outfile="$out" ${./bluemap/cumcraft-embed.ts}
   '';
+  createClientJar =
+    (lib.findFirst (entry: lib.hasPrefix "create-fly-" entry.name)
+      (throw "Create Fly client assets are required by the BlueMap mesh converter")
+      (lib.mapAttrsToList (name: mod: lib.nameValuePair name (fetchMod name mod)) bluemapPacks)
+    ).value;
   bluemapCreateOverrides = pkgs.runCommand "bluemap-create-overrides" { } ''
-    ${pkgs.python3}/bin/python3 ${./bluemap/build-create-overrides.py} "$out"
+    ${pkgs.python3}/bin/python3 ${./bluemap/build-create-overrides.py} ${createClientJar} "$out"
   '';
+  bluemapCreateRenderer =
+    pkgs.runCommand "cumcraft-create-meshes.jar" { nativeBuildInputs = [ pkgs.jdk25_headless ]; }
+      ''
+        mkdir classes
+        cp ${./bluemap/CreateMeshRenderer.java} CreateMeshRenderer.java
+        javac -cp ${fetchMod bluemapJarName allMods.${bluemapJarName}} -d classes CreateMeshRenderer.java
+        cp ${./bluemap/create-mesh-fabric.mod.json} classes/fabric.mod.json
+        jar --create --date=1980-01-01T00:00:02Z --file "$out" -C classes .
+      '';
   inherit (config.services.cumcraft.easyAuth) passwordFile;
 in
 {
@@ -86,6 +101,10 @@ in
               inherit name;
               path = fetchMod name mod;
             }) mods
+            ++ lib.optional bluemap.enable {
+              name = "cumcraft-create-meshes.jar";
+              path = bluemapCreateRenderer;
+            }
           );
         }
         // lib.optionalAttrs bluemap.enable (

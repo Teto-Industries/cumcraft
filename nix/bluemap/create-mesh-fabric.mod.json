@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "cumcraft_create_meshes",
+  "version": "1.0.0",
+  "name": "Cumcraft BlueMap Create meshes",
+  "environment": "server",
+  "entrypoints": {
+    "main": ["army.cumcraft.bluemap.CreateMeshRenderer::register"]
+  },
+  "depends": {
+    "bluemap": "5.29"
+  }
+}
