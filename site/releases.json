@@ -1,5 +1,28 @@
 [
   {
+    "tag_name": "v0.7.2",
+    "name": "Cumcraft v0.7.2",
+    "body": "# Cumcraft v0.7.2\n\n- Create Fly 6.0.9-3 fixes Mechanical Arm transfers, Deployer block placement, and crashes when assembling minecart contraptions.\n- Distant Horizons 3.4.0 adds block model rendering. The Distant Horizons pack also updates Iris, and the Performance pack updates Sodium.\n- Both shader packs now default to Complementary Reimagined r5.10.1 + Euphoria Patches 1.11.6.\n",
+    "published_at": "2026-12-08T01:45:58Z",
+    "draft": false,
+    "prerelease": false,
+    "html_url": "https://github.com/Teto-Industries/cumcraft/releases/tag/v0.7.2",
+    "assets": [
+      {
+        "name": "cumcraft-dh-opengl-v0.7.2.mrpack",
+        "browser_download_url": "https://github.com/Teto-Industries/cumcraft/releases/download/v0.7.2/cumcraft-dh-opengl-v0.7.2.mrpack"
+      },
+      {
+        "name": "cumcraft-low-v0.7.2.mrpack",
+        "browser_download_url": "https://github.com/Teto-Industries/cumcraft/releases/download/v0.7.2/cumcraft-low-v0.7.2.mrpack"
+      },
+      {
+        "name": "cumcraft-voxy-opengl-v0.7.2.mrpack",
+        "browser_download_url": "https://github.com/Teto-Industries/cumcraft/releases/download/v0.7.2/cumcraft-voxy-opengl-v0.7.2.mrpack"
+      }
+    ]
+  },
+  {
     "tag_name": "v0.7.1",
     "name": "Cumcraft v0.7.1",
     "body": "# Cumcraft v0.7.1\n\nVoxy and Distant Horizons now select Complementary Reimagined + Euphoria Patches by default. The Performance pack still ships without shaders.\n",
