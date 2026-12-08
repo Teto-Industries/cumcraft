@@ -8,7 +8,7 @@
 let
   inherit (config.services.cumcraft) bluemap;
   allMods = builtins.fromJSON (builtins.readFile ../mods.json);
-  bluemapJarName = "bluemap-5.29-fabric.jar";
+  bluemapJarName = "bluemap-5.30-fabric.jar";
   mods = lib.filterAttrs (
     name: mod: lib.elem "server" mod.sides && (name != bluemapJarName || bluemap.enable)
   ) allMods;

@@ -8,6 +8,6 @@
     "main": ["army.cumcraft.bluemap.CreateMeshRenderer::register"]
   },
   "depends": {
-    "bluemap": "5.29"
+    "bluemap": "5.30"
   }
 }
