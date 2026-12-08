@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "cumcraft_player_profile_skins",
+  "version": "1.0.0",
+  "name": "Cumcraft BlueMap player profile skins",
+  "environment": "server",
+  "entrypoints": {
+    "main": ["army.cumcraft.bluemap.PlayerProfileSkins::register"]
+  },
+  "depends": {
+    "bluemap": "5.29",
+    "fabric-lifecycle-events-v1": "*"
+  }
+}

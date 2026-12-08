@@ -25,7 +25,8 @@ let
     || lib.hasPrefix "create-fly-" name && lib.elem "client" mod.sides
   ) allMods;
   metadata = builtins.fromJSON (builtins.readFile ../server.json);
-  fabricPackage = "fabric-${lib.replaceStrings [ "." ] [ "_" ] metadata.minecraft}";
+  minecraftSuffix = lib.replaceStrings [ "." ] [ "_" ] metadata.minecraft;
+  fabricPackage = "fabric-${minecraftSuffix}";
   managedConfigs = "${../config}";
   pythonWithTomlkit = pkgs.python3.withPackages (ps: [ ps.tomlkit ]);
   bluemapEmbed = pkgs.runCommand "cumcraft-embed.js" { nativeBuildInputs = [ pkgs.bun ]; } ''
@@ -46,6 +47,32 @@ let
         cp ${./bluemap/CreateMeshRenderer.java} CreateMeshRenderer.java
         javac -cp ${fetchMod bluemapJarName allMods.${bluemapJarName}} -d classes CreateMeshRenderer.java
         cp ${./bluemap/create-mesh-fabric.mod.json} classes/fabric.mod.json
+        jar --create --date=1980-01-01T00:00:02Z --file "$out" -C classes .
+      '';
+  fabricApi = lib.findFirst (
+    name: lib.hasPrefix "fabric-api-" name
+  ) (throw "Fabric API is required") (builtins.attrNames mods);
+  bluemapPlayerProfileSkins =
+    pkgs.runCommand "cumcraft-player-profile-skins.jar"
+      {
+        nativeBuildInputs = [
+          pkgs.jdk25_headless
+          pkgs.unzip
+        ];
+      }
+      ''
+        mkdir deps classes
+        unzip -jq ${
+          pkgs.vanillaServers."vanilla-${minecraftSuffix}"
+        }/lib/minecraft/server.jar 'META-INF/versions/*/*.jar' 'META-INF/libraries/*.jar' -d deps
+        unzip -jq ${
+          fetchMod fabricApi mods.${fabricApi}
+        } 'META-INF/jars/fabric-api-base-*.jar' 'META-INF/jars/fabric-lifecycle-events-v1-*.jar' -d deps
+        cp ${./bluemap/PlayerProfileSkins.java} PlayerProfileSkins.java
+        javac -cp 'deps/*:${
+          fetchMod bluemapJarName allMods.${bluemapJarName}
+        }' -d classes PlayerProfileSkins.java
+        cp ${./bluemap/player-profile-skins-fabric.mod.json} classes/fabric.mod.json
         jar --create --date=1980-01-01T00:00:02Z --file "$out" -C classes .
       '';
   inherit (config.services.cumcraft.easyAuth) passwordFile;
@@ -105,6 +132,10 @@ in
               name = "cumcraft-create-meshes.jar";
               path = bluemapCreateRenderer;
             }
+            ++ lib.optional (bluemap.enable && bluemap.livePlayers) {
+              name = "cumcraft-player-profile-skins.jar";
+              path = bluemapPlayerProfileSkins;
+            }
           );
         }
         // lib.optionalAttrs bluemap.enable (
@@ -127,7 +158,7 @@ in
             done
             install -CDm 0644 ${pkgs.writeText "bluemap-plugin.conf" ''
               live-player-markers: ${lib.boolToString bluemap.livePlayers}
-              skin-download: false
+              skin-download: ${lib.boolToString bluemap.livePlayers}
             ''} config/bluemap/plugin.conf
             install -CDm 0644 ${bluemapEmbed} bluemap/web/cumcraft-embed.js
           ''}
