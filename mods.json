@@ -354,12 +354,12 @@
       "client"
     ]
   },
-  "create-fly-26.3-6.0.9-3-server.jar": {
-    "hash": "sha256-m7RBQ36sNAU7FqswEPYAq4CqMk97nt53lIajVRVAQYs=",
-    "url": "https://cdn.modrinth.com/data/dKvj0eNn/versions/uVANN3XY/create-fly-26.3-6.0.9-3-server.jar",
-    "size": 6829392,
-    "sha1": "0f6adcc7e85a7c779f071d7a762f2a93540504bd",
-    "sha512": "12bb1d41c9dc12920870e7034d1863f83ee2f7bd2fe35e020c9483ad3f21a2fa56be54f13eec4188815d1b30253c1b0fcb0bde4f284f97aab665e9eb93f96c80",
+  "create-fly-cumcraft-26.3-6.0.9-3.1-server.jar": {
+    "hash": "sha256-LY+RZRHtAyo07GUE6ZWdPAt+LE1NDpDHOrPgNzAOZ40=",
+    "url": "https://github.com/sleroq/Create-Fly/releases/download/cumcraft-26.3-6.0.9-3.1/create-fly-cumcraft-26.3-6.0.9-3.1-server.jar",
+    "size": 6814114,
+    "sha1": "c10c8be90f1880bc86c7aa484fead7f82229a73d",
+    "sha512": "3e5c331efe58b54e2ab53c51eae7133f94f4b7a93e241599a9b91601f3a5266e13186245003730eb02c7f0ce0dd56e3fcc7c0863171e24f65c1ba090b6e13cca",
     "sides": [
       "server"
     ]
