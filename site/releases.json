@@ -1,5 +1,28 @@
 [
   {
+    "tag_name": "v0.7.3",
+    "name": "Cumcraft v0.7.3",
+    "body": "- Tweakeroo replaces Ok Zoomer and Shulker Box Tooltip. Hold `C` to zoom or `Shift` over a shulker box to preview its contents. Servux provides server support for compatible tweaks.\n- All client packs include Axiom for single-player building and editing.\n- The server uses Cumcraft’s Create Fly 6.0.9-3.1 build. Removed Chunky and FastBack; server backups still use Restic.\n",
+    "published_at": "2026-12-10T20:24:56Z",
+    "draft": false,
+    "prerelease": false,
+    "html_url": "https://github.com/Teto-Industries/cumcraft/releases/tag/v0.7.3",
+    "assets": [
+      {
+        "name": "cumcraft-dh-opengl-v0.7.3.mrpack",
+        "browser_download_url": "https://github.com/Teto-Industries/cumcraft/releases/download/v0.7.3/cumcraft-dh-opengl-v0.7.3.mrpack"
+      },
+      {
+        "name": "cumcraft-low-v0.7.3.mrpack",
+        "browser_download_url": "https://github.com/Teto-Industries/cumcraft/releases/download/v0.7.3/cumcraft-low-v0.7.3.mrpack"
+      },
+      {
+        "name": "cumcraft-voxy-opengl-v0.7.3.mrpack",
+        "browser_download_url": "https://github.com/Teto-Industries/cumcraft/releases/download/v0.7.3/cumcraft-voxy-opengl-v0.7.3.mrpack"
+      }
+    ]
+  },
+  {
     "tag_name": "v0.7.2",
     "name": "Cumcraft v0.7.2",
     "body": "# Cumcraft v0.7.2\n\n- Create Fly 6.0.9-3 fixes Mechanical Arm transfers, Deployer block placement, and crashes when assembling minecart contraptions.\n- Distant Horizons 3.4.0 adds block model rendering. The Distant Horizons pack also updates Iris, and the Performance pack updates Sodium.\n- Both shader packs now default to Complementary Reimagined r5.10.1 + Euphoria Patches 1.11.6.\n",
