@@ -1,4 +1,14 @@
 {
+  "Axiom-6.2.0-for-MC26.3.jar": {
+    "hash": "sha256-Bo/OfCEtTdp74UBbNtC3ZdM000iLm6ktnuiIgZZ80DI=",
+    "url": "https://cdn.modrinth.com/data/N6n5dqoA/versions/6TeiqRRk/Axiom-6.2.0-for-MC26.3.jar",
+    "size": 46078644,
+    "sha1": "04fa34b9eb5cada5d772017b926aad14cc558027",
+    "sha512": "80403ccf3eda655ba2caf8ac810534b799f449fade37e8de34b6fecf889c62841b5c0212c0329433f63d966310066079b0c4f482011e3c7ee39605da45caf88e",
+    "sides": [
+      "client"
+    ]
+  },
   "BetterGrassify-1.8.8+fabric.26.3.jar": {
     "hash": "sha256-64hii2mqpQKWZ8q2PetGpRSftpOQGyzyae3vs9KgXCo=",
     "url": "https://cdn.modrinth.com/data/m5T5xmUy/versions/8qcmuwZa/BetterGrassify-1.8.8%2Bfabric.26.3.jar",
@@ -576,6 +586,16 @@
       "server"
     ]
   },
+  "malilib-fabric-26.3-0.30.3.jar": {
+    "hash": "sha256-2Yq03JfXaw83Ek7cRQ254Pgb/sB5tVZ/yuSvb+Cd5pw=",
+    "url": "https://cdn.modrinth.com/data/GcWjdA9I/versions/231JjEDd/malilib-fabric-26.3-0.30.3.jar",
+    "size": 2122947,
+    "sha1": "410c5f8cd9ba4562ad4100a2fc0d4588d34e6b0b",
+    "sha512": "0def7164b31101df800011c57a2c97a8fd86c757543b60889d68ae26f28718ba61d6050d33977784bba8dd39d5c1294272822652d8baa9cb72a7aa4d80d03702",
+    "sides": [
+      "client"
+    ]
+  },
   "midnightlib-fabric-1.10.0+26.3.jar": {
     "hash": "sha256-AmiDx1TlPhNybD2+Mb1mFTPs5wLAwgu8lBWl3rG3Syk=",
     "url": "https://cdn.modrinth.com/data/codAaoxh/versions/G9RaNHAC/midnightlib-fabric-1.10.0%2B26.3.jar",
@@ -653,16 +673,6 @@
       "client"
     ]
   },
-  "ok_zoomer-19.0.0-beta.3.jar": {
-    "hash": "sha256-1b/FjuQZ25gGWSpq3hSc0YrXuhzUAYooI7FMKzrDW38=",
-    "url": "https://cdn.modrinth.com/data/aXf2OSFU/versions/g9ICu3fu/ok_zoomer-19.0.0-beta.3.jar",
-    "size": 228610,
-    "sha1": "76331931b3f45d1aae70e13e5c87b82299fc1dc3",
-    "sha512": "9ee0b6b8dc6a34d492ccb83d7021575a9023b4070d3db07ebb6bccac9ae1c766845cbb7a5ad2d633c5c59aa085387aba4f040c4a60444f1282f3f3809f26d3d2",
-    "sides": [
-      "client"
-    ]
-  },
   "optigui-2.3.0-beta.11+26.3.jar": {
     "hash": "sha256-c850CAmuM08TtHvMEOk7vAHHhwOuqOqwph3t7wBTN0s=",
     "url": "https://cdn.modrinth.com/data/JuksLGBQ/versions/rRPZGCYn/optigui-2.3.0-beta.11%2B26.3.jar",
@@ -733,14 +743,13 @@
       "server"
     ]
   },
-  "shulkerboxtooltip-fabric-5.4.3+26.3.jar": {
-    "hash": "sha256-LUqKvX97ZtqlBzv16ihxs/LZSGTSSX2UX3HMlhmAqqY=",
-    "url": "https://cdn.modrinth.com/data/2M01OLQq/versions/60krd8u8/shulkerboxtooltip-fabric-5.4.3%2B26.3.jar",
-    "size": 424841,
-    "sha1": "e81054001c0899e5c0689418f4272977fe6b0bf6",
-    "sha512": "e5c5dc22e1a7eb386a3e3499ad1ea0571f9992554d4bb023dc12b3a989e2389b65d4be337199ca842b6d194801f2340bcd976007eb4ab7440a3bdec4a0fbabf3",
+  "servux-fabric-26.3-0.12.3.jar": {
+    "hash": "sha256-GS+9jYc3bBYCJg/QlOc4s9yyEcOoF5a5+9JOEQT9R6Q=",
+    "url": "https://cdn.modrinth.com/data/zQhsx8KF/versions/ugTgbDlF/servux-fabric-26.3-0.12.3.jar",
+    "size": 941224,
+    "sha1": "381c6eea86459b88d665ea412e92fb421bffbe80",
+    "sha512": "a6c399ae164a49328f8027d7b1d58a51fa7c7db0968ea149b5363142ba43baa9f7c7ff6c588e2dd9bd275ae46dda523dbdac110f549d8b8a60737256eea31d7f",
     "sides": [
-      "client",
       "server"
     ]
   },
@@ -858,6 +867,16 @@
     "size": 147756,
     "sha1": "2ba3dc78e0161e09274c37d85f49f29d39cfbe2d",
     "sha512": "e70b81e68785ca4bbf66e6a212c9aedce2990496260e96429980625e3c7325126738b960da61b1606faf11e65f1b18479f254ccaadcff50954c5a0f87577fab6",
+    "sides": [
+      "client"
+    ]
+  },
+  "tweakeroo-fabric-26.3-0.30.2.jar": {
+    "hash": "sha256-K646T7rA4NWpYKeP6WlP29BQRcuGwrHddnHJFyV+ldc=",
+    "url": "https://cdn.modrinth.com/data/t5wuYk45/versions/LNlRchs3/tweakeroo-fabric-26.3-0.30.2.jar",
+    "size": 712666,
+    "sha1": "de58fe9c8134d2cd594308a07ed3f8e82e272ab6",
+    "sha512": "d40d7e91a98edf76dec3c1a34ecdeb9ca27adf7503c538af0353ae437d8a187f136dbba60fc81209197c2e7315bd69e443bfc88c95f77c49eb3cd18f4784f00f",
     "sides": [
       "client"
     ]

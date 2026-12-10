@@ -25,10 +25,6 @@ export const mods = {
       en: "Lets you pet mobs.",
       ru: "Мобов можно гладить.",
     }],
-    ["shulkerboxtooltip", "Shulker Box Tooltip", {
-      en: "Shows what’s inside shulker boxes in your inventory.",
-      ru: "Показывает содержимое шалкеров прямо в инвентаре.",
-    }],
     ["controlify", "Controlify", {
       en: "Makes Minecraft easier to play with a controller.",
       ru: "Для комфортной игры с контроллера.",
@@ -41,7 +37,6 @@ export const mods = {
     ["modmenu", "Mod Menu"],
     ["morechathistory", "More Chat History"],
     ["no-chat-reports", "No Chat Reports"],
-    ["ok-zoomer", "Ok Zoomer"],
     ["paginatedadvancements", "Paginated Advancements & Custom Frames"],
     ["puzzle", "Puzzle"],
     ["sound-controller", "Sound Controller"],
