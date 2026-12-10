@@ -1,5 +1,28 @@
 [
   {
+    "tag_name": "v0.7.4",
+    "name": "Cumcraft v0.7.4",
+    "body": "All client packs now include ClickThrough Plus, which lets you open containers through signs and item frames.",
+    "published_at": "2026-12-10T21:49:53Z",
+    "draft": false,
+    "prerelease": false,
+    "html_url": "https://github.com/Teto-Industries/cumcraft/releases/tag/v0.7.4",
+    "assets": [
+      {
+        "name": "cumcraft-dh-opengl-v0.7.4.mrpack",
+        "browser_download_url": "https://github.com/Teto-Industries/cumcraft/releases/download/v0.7.4/cumcraft-dh-opengl-v0.7.4.mrpack"
+      },
+      {
+        "name": "cumcraft-low-v0.7.4.mrpack",
+        "browser_download_url": "https://github.com/Teto-Industries/cumcraft/releases/download/v0.7.4/cumcraft-low-v0.7.4.mrpack"
+      },
+      {
+        "name": "cumcraft-voxy-opengl-v0.7.4.mrpack",
+        "browser_download_url": "https://github.com/Teto-Industries/cumcraft/releases/download/v0.7.4/cumcraft-voxy-opengl-v0.7.4.mrpack"
+      }
+    ]
+  },
+  {
     "tag_name": "v0.7.3",
     "name": "Cumcraft v0.7.3",
     "body": "- Tweakeroo replaces Ok Zoomer and Shulker Box Tooltip. Hold `C` to zoom or `Shift` over a shulker box to preview its contents. Servux provides server support for compatible tweaks.\n- All client packs include Axiom for single-player building and editing.\n- The server uses Cumcraft’s Create Fly 6.0.9-3.1 build. Removed Chunky and FastBack; server backups still use Restic.\n",
