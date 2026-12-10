@@ -176,10 +176,5 @@ in
         '';
       };
     };
-
-    systemd.services.minecraft-server-cum.path = [
-      pkgs.git
-      pkgs.git-lfs
-    ];
   };
 }

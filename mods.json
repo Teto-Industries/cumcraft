@@ -9,16 +9,6 @@
       "client"
     ]
   },
-  "Chunky-Fabric-1.5.66.jar": {
-    "hash": "sha256-mHreRr6+OuQZHbdNxRvJr2IwjFj2/sBshaFLI+5VEBI=",
-    "url": "https://cdn.modrinth.com/data/fALzjamp/versions/86FKD9qx/Chunky-Fabric-1.5.66.jar",
-    "size": 442176,
-    "sha1": "f78eca46c3882ee637d3ba3982da217776f55fc7",
-    "sha512": "6f0323daa69d61bd3b3fbe9d8b713664d9b7c69182183f8dcff6362b43783639778a96e32215dbfd329588f06b60a5d93656dbb1d391c660db203482aa972d5e",
-    "sides": [
-      "server"
-    ]
-  },
   "Clumps-fabric-26.3-26.3.2.jar": {
     "hash": "sha256-jHKxUFoRrZPtGbWpFOtqA22pLrMj1Y2iiL7zbBntdiQ=",
     "url": "https://cdn.modrinth.com/data/Wnxd13zP/versions/J4I1wxJZ/Clumps-fabric-26.3-26.3.2.jar",
@@ -483,16 +473,6 @@
     "size": 159825,
     "sha1": "2b56ee8cafe4c41e6840b71f2a25df2bcef8f092",
     "sha512": "4c9bb2b822bc09e227d05426221ebe6c0943e74d75bd877c341867d4733060f1c95520ee766cf034571abb2d589fec3fe12f411e44bd0c7d8da361e513d1e5c2",
-    "sides": [
-      "server"
-    ]
-  },
-  "fastback-fabric-0.35.0+26.3.0.jar": {
-    "hash": "sha256-wsN2vWAeB0XFIqmvQOiBEnH3vlKXWp9l69sWC+zI7q0=",
-    "url": "https://cdn.modrinth.com/data/ZHKrK8Rp/versions/RvW6Ltl7/fastback-fabric-0.35.0%2B26.3.0.jar",
-    "size": 5598532,
-    "sha1": "f485f25356c9e5a17f0174a863be7bd6b8c210eb",
-    "sha512": "ffb1ce48d51afa755d4614b406603221ac04160dd6b9ab798e092fc7c80f9075b70dfcb23b004f9673e600a8e5178abe69b43fb7ad78cba46df2902b782f8064",
     "sides": [
       "server"
     ]
