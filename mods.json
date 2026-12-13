@@ -815,17 +815,6 @@
       "server"
     ]
   },
-  "slabbed-0.7.5-alpha+26.2-26.3.jar": {
-    "hash": "sha256-vLbkkmvTkkaL23MNMaYmGOHXXHKG4r4yIOy57X74X/8=",
-    "url": "https://cdn.modrinth.com/data/5nraCxl9/versions/By7z2NV0/slabbed-0.7.5-alpha%2B26.2-26.3.jar",
-    "size": 629862,
-    "sha1": "7cc3656121e87ea45d23849e63ac6064b991a709",
-    "sha512": "86ce1867cc0e40b2a576bd91b583a3cdc4fb8550171664fbb856e6ce3ddcfabbc3750bcca9160e02683197545181cdf0a952192aea669c13228ac24e104123f5",
-    "sides": [
-      "client",
-      "server"
-    ]
-  },
   "skyboxify-3.4+26.3-fabric.jar": {
     "hash": "sha256-Cyn57goYqa5EHNZmdGk3uR4vLyiwkOx9rQQccZMEdiw=",
     "url": "https://cdn.modrinth.com/data/DWuwk8aA/versions/LSewIGOo/skyboxify-3.4%2B26.3-fabric.jar",
