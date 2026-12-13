@@ -13,6 +13,15 @@
       "continuity:default"
     ]
   },
+  "resourcePacks": [
+    {
+      "name": "FreshAnimations_v1.11.2_26.1+.zip",
+      "url": "https://cdn.modrinth.com/data/50dA9Sha/versions/xfE3qfr5/FreshAnimations_v1.11.2_26.1%2B.zip",
+      "size": 778725,
+      "sha1": "8176a3c13963aac2adc1f12214ceabfc45127ab2",
+      "sha512": "c0a529479b9e43465d8b5c5f939711fded92d92fd26053b75fcbe0560046e23655f2d429d108b286cbfceb0470960b5a519ac2311ab108899b7529b76a9e9e30"
+    }
+  ],
   "profiles": [
     {
       "id": "voxy-opengl",

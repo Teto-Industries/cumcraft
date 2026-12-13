@@ -61,6 +61,9 @@ def client_files(mods, pack, profile):
         suffix = ".disabled" if mod.get("disabled") else ""
         yield download(f"mods/{name}{suffix}", mod)
 
+    for resource in pack["resourcePacks"]:
+        yield download(f"resourcepacks/{resource['name']}", resource)
+
     renderer = profile.get("shaders")
     if renderer:
         shader = pack["shaderPack"]
@@ -123,6 +126,7 @@ def main():
 
     mods = json.loads((ROOT / "mods.json").read_text())
     pack = json.loads((ROOT / "client/pack.json").read_text()) | json.loads((ROOT / "server.json").read_text())
+    pack["options"]["resourcePacks"].extend(f"file/{resource['name']}" for resource in pack["resourcePacks"])
     server = pack["server"]
     server["address"] = f"{server['host']}:{server['port']}"
     args.output_dir.mkdir(parents=True, exist_ok=True)

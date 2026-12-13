@@ -141,6 +141,17 @@
       "client"
     ]
   },
+  "Kiwi-mc26.3-Fabric-26.3.3.jar": {
+    "hash": "sha256-dfbqoZTBQ73xNX6NN5ltCo8rIOtFbs3d4fCYRHsioLY=",
+    "url": "https://cdn.modrinth.com/data/ufdDoWPd/versions/snxtNpZX/Kiwi-mc26.3-Fabric-26.3.3.jar",
+    "size": 1627765,
+    "sha1": "f2961c6dea7d88564f6acda30bc4eeafe959f7c6",
+    "sha512": "bfc2b567fc8b7bc2f1f90c0566675b0d772a8156ac9a515f7e2f41805cfd232b68c1345fac548c28471108df87cc384ce667aa028cbba7466f6bd98de401ddb6",
+    "sides": [
+      "client",
+      "server"
+    ]
+  },
   "NoChatReports-FABRIC-MC26.3-v2.21.3.jar": {
     "hash": "sha256-D4BjD+tA1kS4/e9nvi+lbzzxLqU8DaNWtdkxyPL+A1U=",
     "url": "https://cdn.modrinth.com/data/qQyHxfxd/versions/e3GIS0Ep/NoChatReports-FABRIC-MC26.3-v2.21.3.jar",
@@ -192,6 +203,17 @@
     "sha512": "70d4b55990beaa0a5902d8d1b92243430a0e3abaab177dd2273c0996fba6eac566f727802f78be3a9498feac71f7e83b500d0844ae30f33666cf90ee7f167b35",
     "sides": [
       "client"
+    ]
+  },
+  "SnowRealMagic-mc26.3-Fabric-26.3.6.jar": {
+    "hash": "sha256-n498G5dGpdYFME2JoFOqGrGWEzK+PCovO3Bu5t9C1c4=",
+    "url": "https://cdn.modrinth.com/data/iJNje1E8/versions/jzHRzEKf/SnowRealMagic-mc26.3-Fabric-26.3.6.jar",
+    "size": 307157,
+    "sha1": "a0c08c1c24dad1c0ccc8fda3381dc1b7057d2930",
+    "sha512": "cc7dd33a92f99a9cbf446a7c6593fb471fbdcba35bdc2ed547bca26b21a26d1ed9b5412c59a075fe4da49d826a8b6a6854e9108b0e4c568a7bdd892decd14ed5",
+    "sides": [
+      "client",
+      "server"
     ]
   },
   "animatica-0.7.0+beta.4+26.3-fabric.jar": {
@@ -298,6 +320,16 @@
     "size": 229038,
     "sha1": "1a766a2c83161ff2abf333862f001695d287a3a7",
     "sha512": "07828637512433db6fb4d27bb33c19ceda7706e441579a669ebe958c020039a96bf268b72f8e6e222ef98edd5d27b13e68ef2c4c61a9976c64ee95e02d2f57e1",
+    "sides": [
+      "client"
+    ]
+  },
+  "chatpatches-8.0.0+26.3-fabric.jar": {
+    "hash": "sha256-AhMJpoFMV1kVotaRJXo03eCYzYPT4Xi/POhL0C3Ac7E=",
+    "url": "https://cdn.modrinth.com/data/MOqt4Z5n/versions/aX8lmXzZ/chatpatches-8.0.0%2B26.3-fabric.jar",
+    "size": 1542732,
+    "sha1": "c26db971a527dd4b3f7ad3c0f9d16c8ce0e8cd98",
+    "sha512": "be1327a7f28e531e8e1e2b00959ed7a935b5b6d8e8518d1ebe8598c7609baef15e336ef4ef743856b61a50acd5edd1e1f55bfd12f6db5f8e5e803f1e91f675cf",
     "sides": [
       "client"
     ]
@@ -636,16 +668,6 @@
       "client"
     ]
   },
-  "morechathistory-2.0.0.jar": {
-    "hash": "sha256-WpioxbWrn240OT6mK6Ri4XxpbUMZ/e6vmPUW4Rr8NYc=",
-    "url": "https://cdn.modrinth.com/data/8qkXwOnk/versions/qpDhYv1Y/morechathistory-2.0.0.jar",
-    "size": 3773,
-    "sha1": "6ce97845f93090dd7556b6e64bb7d63e126b83b4",
-    "sha512": "e85558f3effe8baee6394b61f48981989d22e181a3b8772c0f521022914d4c3603785e0e23a8df4a5e6ce9407c6abb8cf7d73183901908227a5623daadf30d67",
-    "sides": [
-      "client"
-    ]
-  },
   "moreculling-fabric-26.3-1.9.1.jar": {
     "hash": "sha256-Kdrohx2XtE6jU5V6W3WLkHU/Sp2FAtAEpTCCadzfXrI=",
     "url": "https://cdn.modrinth.com/data/51shyZVL/versions/5jIORlSK/moreculling-fabric-26.3-1.9.1.jar",
@@ -783,6 +805,17 @@
       "server"
     ]
   },
+  "slabbed-0.7.5-alpha+26.2-26.3.jar": {
+    "hash": "sha256-vLbkkmvTkkaL23MNMaYmGOHXXHKG4r4yIOy57X74X/8=",
+    "url": "https://cdn.modrinth.com/data/5nraCxl9/versions/By7z2NV0/slabbed-0.7.5-alpha%2B26.2-26.3.jar",
+    "size": 629862,
+    "sha1": "7cc3656121e87ea45d23849e63ac6064b991a709",
+    "sha512": "86ce1867cc0e40b2a576bd91b583a3cdc4fb8550171664fbb856e6ce3ddcfabbc3750bcca9160e02683197545181cdf0a952192aea669c13228ac24e104123f5",
+    "sides": [
+      "client",
+      "server"
+    ]
+  },
   "skyboxify-3.4+26.3-fabric.jar": {
     "hash": "sha256-Cyn57goYqa5EHNZmdGk3uR4vLyiwkOx9rQQccZMEdiw=",
     "url": "https://cdn.modrinth.com/data/DWuwk8aA/versions/LSewIGOo/skyboxify-3.4%2B26.3-fabric.jar",
@@ -889,6 +922,17 @@
     "sha512": "e70b81e68785ca4bbf66e6a212c9aedce2990496260e96429980625e3c7325126738b960da61b1606faf11e65f1b18479f254ccaadcff50954c5a0f87577fab6",
     "sides": [
       "client"
+    ]
+  },
+  "swinginglanterns-fabric-26.3-2.1.3.jar": {
+    "hash": "sha256-1mQLOFm1LFRnPRFAQ8xIXvIxuDHm/MvmFVh2gr/s2QQ=",
+    "url": "https://cdn.modrinth.com/data/3IOcW74j/versions/OSaTa8EK/swinginglanterns-fabric-26.3-2.1.3.jar",
+    "size": 1933345,
+    "sha1": "4328175ad72d357b9b84178e79fff544b690e9d4",
+    "sha512": "99ea95f32cadc1387a159bf6ad6b1c45d3940c88556afea76ff9a0834e0030b6f15b72e7a47314dc99addb7f86c24ce94dc7ac6ce2c21aa910ee4f558893a2fc",
+    "sides": [
+      "client",
+      "server"
     ]
   },
   "tweakeroo-fabric-26.3-0.30.2.jar": {
