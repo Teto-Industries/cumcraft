@@ -7,6 +7,7 @@
 
 let
   inherit (config.services.cumcraft) bluemap;
+  # Keep spark on the server: FabricExporter needs its API for minecraft_tps and minecraft_mspt.
   allMods = builtins.fromJSON (builtins.readFile ../mods.json);
   bluemapJarName = "bluemap-5.30-fabric.jar";
   mods = lib.filterAttrs (

@@ -923,6 +923,16 @@
       "client"
     ]
   },
+  "spark-1.10.199-fabric.jar": {
+    "hash": "sha256-AevvsWKxYcDBuOXqSC0nLpQXElv6druX7o65MyA/f0c=",
+    "url": "https://cdn.modrinth.com/data/l6YH9Als/versions/9no1HuPN/spark-1.10.199-fabric.jar",
+    "size": 4923501,
+    "sha1": "2c95e04736646da11e6283335e1272a4e63507c9",
+    "sha512": "fbef8982187aa4d94f1a06a80839f4ce6ee0a332bfe19caa78ccc4131e775f8b1ce94364eacec01e0f4106ba1043bbc5879a37f75e7da89a9d63ee16b87572bc",
+    "sides": [
+      "server"
+    ]
+  },
   "swinginglanterns-fabric-26.3-2.1.3.jar": {
     "hash": "sha256-1mQLOFm1LFRnPRFAQ8xIXvIxuDHm/MvmFVh2gr/s2QQ=",
     "url": "https://cdn.modrinth.com/data/3IOcW74j/versions/OSaTa8EK/swinginglanterns-fabric-26.3-2.1.3.jar",
