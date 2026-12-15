@@ -28,7 +28,7 @@
     return finePointer.matches && !document.body.hasAttribute("data-exploring");
   }
 
-  const solid = "button, summary, input, select, textarea, img, svg, canvas, video, iframe";
+  const solid = "button, summary, input, select, textarea, img, svg, canvas, video, iframe, [role=slider]";
   const contentSurfaces = '.menu-options, .map-actions a, .editions-link, .map-page[data-ready] > [data-drag="landmark"] > .wrap';
 
   function visibleBoxes(element: HTMLElement, moving = false) {

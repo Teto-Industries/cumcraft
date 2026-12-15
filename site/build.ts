@@ -18,6 +18,7 @@ Bun.plugin({
 
 const { pages } = await import("./page");
 const { renderCreatePage } = await import("./create-page");
+const { renderStatusPage } = await import("./status-page");
 const client = await Bun.file("../client/pack.json").json();
 const metadata = await Bun.file("../server.json").json();
 const { host, port } = metadata.server;
@@ -46,13 +47,16 @@ await Promise.all([
       await mkdir(directory, { recursive: true });
       await Bun.write(`${directory}/index.html`, html);
     }
+    await mkdir(`${root}/status`, { recursive: true });
+    await Bun.write(`${root}/status/index.html`, renderStatusPage(locale));
     await mkdir(`${root}/create`, { recursive: true });
     await Bun.write(`${root}/create/index.html`, renderCreatePage(locale));
   }),
+  copyFile("status.css", "dist/status.css"),
   copyFile("style.css", "dist/style.css"),
   cp("fonts", "dist/fonts", { recursive: true }),
   Bun.build({
-    entrypoints: ["preferences.ts", "map.ts", "tabs.ts", "drag.ts"],
+    entrypoints: ["preferences.ts", "map.ts", "tabs.ts", "drag.ts", "status.ts"],
     outdir: "dist",
     target: "browser",
     format: "iife",

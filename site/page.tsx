@@ -126,7 +126,7 @@ function Preferences(props: { locale: Locale }) {
   );
 }
 
-function Navigation(props: { locale: Locale; home: string; section?: Section; inline?: boolean }) {
+function Navigation(props: { locale: Locale; home: string; section?: Section | "status"; inline?: boolean }) {
   const t = copy[props.locale];
 
   return (
@@ -134,11 +134,12 @@ function Navigation(props: { locale: Locale; home: string; section?: Section; in
       <a href={`${props.home}editions/`} data-route="editions" data-drag="" aria-current={props.section === "editions" ? "page" : undefined}>{t.editions}</a>
       <a href={`${props.home}mods/`} data-route="mods" data-drag="" aria-current={props.section === "mods" ? "page" : undefined}>{t.mods}</a>
       <a href={`${props.home}releases/`} data-route="releases" data-drag="" aria-current={props.section === "releases" ? "page" : undefined}>{t.releases}</a>
+      <a href={`${props.home}status/`} data-route="status" data-drag="" aria-current={props.section === "status" ? "page" : undefined}>{t.status}</a>
     </nav>
   );
 }
 
-export function Header(props: { locale: Locale; home: string; icon: string; section?: Section }) {
+export function Header(props: { locale: Locale; home: string; icon: string; section?: Section | "status" }) {
   return (
     <header class="top" data-drag="landmark">
       <div class="wrap nav">
