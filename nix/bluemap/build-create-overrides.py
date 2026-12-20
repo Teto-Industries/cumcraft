@@ -84,6 +84,9 @@ class Converter:
         return self.read_obj(loader, textures)
 
     def texture(self, value, textures):
+        # Teto backtank materials reference texture slots as bare numbers (map_Kd 0).
+        if value.isdecimal():
+            value = f"#{value}"
         seen = set()
         while value.startswith("#"):
             key = value[1:]

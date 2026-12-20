@@ -23,7 +23,7 @@ let
   bluemapPacks = lib.filterAttrs (
     name: mod:
     lib.hasPrefix "FarmersDelight-" name && lib.elem "server" mod.sides
-    || lib.hasPrefix "create-fly-" name && lib.elem "client" mod.sides
+    || lib.hasPrefix "teto-create-fly-" name && lib.elem "client" mod.sides
   ) allMods;
   metadata = builtins.fromJSON (builtins.readFile ../server.json);
   minecraftSuffix = lib.replaceStrings [ "." ] [ "_" ] metadata.minecraft;
@@ -34,7 +34,7 @@ let
     bun build --target=browser --format=iife --outfile="$out" ${./bluemap/cumcraft-embed.ts}
   '';
   createClientJar =
-    (lib.findFirst (entry: lib.hasPrefix "create-fly-" entry.name)
+    (lib.findFirst (entry: lib.hasPrefix "teto-create-fly-" entry.name)
       (throw "Create Fly client assets are required by the BlueMap mesh converter")
       (lib.mapAttrsToList (name: mod: lib.nameValuePair name (fetchMod name mod)) bluemapPacks)
     ).value;
