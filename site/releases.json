@@ -1,5 +1,28 @@
 [
   {
+    "tag_name": "v0.9.0",
+    "name": "v0.9.0",
+    "body": "Switched Create to Teto Create Fly + Create Aeronautics Alpha 10 (adding Sable, Simulated, Aeronautics, and Offroad) on both the server and all three client packs.\n\nUpdated Fabric API, Lithium, Distant Horizons, Farmer's Delight, Roughly Enough Items, EasyAuth, Euphoria Patcher, Sodium/Iris profiles (fixing Voxy shader compatibility with Sodium 0.9.3-beta.1), and other client mods. Disabled FerriteCore's small threading detector on the server for moving-contraption safety.\n\nUpdate your client pack before rejoining.",
+    "published_at": "2026-12-20T12:46:23Z",
+    "draft": false,
+    "prerelease": false,
+    "html_url": "https://github.com/Teto-Industries/cumcraft/releases/tag/v0.9.0",
+    "assets": [
+      {
+        "name": "cumcraft-dh-opengl-v0.9.0.mrpack",
+        "browser_download_url": "https://github.com/Teto-Industries/cumcraft/releases/download/v0.9.0/cumcraft-dh-opengl-v0.9.0.mrpack"
+      },
+      {
+        "name": "cumcraft-low-v0.9.0.mrpack",
+        "browser_download_url": "https://github.com/Teto-Industries/cumcraft/releases/download/v0.9.0/cumcraft-low-v0.9.0.mrpack"
+      },
+      {
+        "name": "cumcraft-voxy-opengl-v0.9.0.mrpack",
+        "browser_download_url": "https://github.com/Teto-Industries/cumcraft/releases/download/v0.9.0/cumcraft-voxy-opengl-v0.9.0.mrpack"
+      }
+    ]
+  },
+  {
     "tag_name": "v0.8.2",
     "name": "Cumcraft v0.8.2",
     "body": "Removed Slabbed from the server and all three client packs. Update your client pack or remove the Slabbed jar from your mods folder before rejoining. All other mods and resource packs are unchanged.",
